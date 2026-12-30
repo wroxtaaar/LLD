@@ -1,16 +1,16 @@
-import java.util.ArrayList;
-import java.util.List;
 import java.io.FileWriter;
 import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
 
 // Interface for document elements
 interface DocumentElement {
-    public abstract String render();
+    String render();
 }
 
 // Concrete implementation for text elements
 class TextElement implements DocumentElement {
-    private String text;
+    private final String text;
 
     public TextElement(String text) {
         this.text = text;
@@ -24,7 +24,7 @@ class TextElement implements DocumentElement {
 
 // Concrete implementation for image elements
 class ImageElement implements DocumentElement {
-    private String imagePath;
+    private final String imagePath;
 
     public ImageElement(String imagePath) {
         this.imagePath = imagePath;
@@ -54,7 +54,7 @@ class TabSpaceElement implements DocumentElement {
 
 // Document class responsible for holding a collection of elements
 class Document {
-    private List<DocumentElement> documentElements = new ArrayList<>();
+    private final List<DocumentElement> documentElements = new ArrayList<>();
 
     public void addElement(DocumentElement element) {
         documentElements.add(element);
@@ -79,10 +79,8 @@ interface Persistence {
 class FileStorage implements Persistence {
     @Override
     public void save(String data) {
-        try {
-            FileWriter outFile = new FileWriter("document.txt");
+        try (FileWriter outFile = new FileWriter("document.txt")) {
             outFile.write(data);
-            outFile.close();
             System.out.println("Document saved to document.txt");
         } catch (IOException e) {
             System.out.println("Error: Unable to open file for writing.");
@@ -100,8 +98,8 @@ class DBStorage implements Persistence {
 
 // DocumentEditor class managing client interactions
 class DocumentEditor {
-    private Document document;
-    private Persistence storage;
+    private final Document document;
+    private final Persistence storage;
     private String renderedDocument = "";
 
     public DocumentEditor(Document document, Persistence storage) {
@@ -135,7 +133,7 @@ class DocumentEditor {
     }
 
     public void saveDocument() {
-        storage.save(renderDocument());  
+        storage.save(renderDocument());
     }
 }
 

@@ -1,7 +1,7 @@
-import java.util.ArrayList;
-import java.util.List;
 import java.io.FileWriter;
 import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
 
 class DocumentEditor {
     private List<String> documentElements;
@@ -27,8 +27,7 @@ class DocumentEditor {
         if (renderedDocument.isEmpty()) {
             StringBuilder result = new StringBuilder();
             for (String element : documentElements) {
-                if (element.length() > 4 && 
-                   (element.endsWith(".jpg") || element.endsWith(".png"))) {
+                if (element.length() > 4 && (element.endsWith(".jpg") || element.endsWith(".png"))) {
                     result.append("[Image: ").append(element).append("]\n");
                 } else {
                     result.append(element).append("\n");
